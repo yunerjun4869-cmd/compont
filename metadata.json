@@ -1,0 +1,5 @@
+{
+  "name": "Lumina Grade",
+  "description": "A professional web-based color grading suite inspired by DaVinci Resolve, featuring AI-powered grading suggestions and advanced visual scopes.",
+  "requestFramePermissions": []
+}
