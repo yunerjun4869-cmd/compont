@@ -35,7 +35,7 @@ const Slider: React.FC<{
             max={max}
             value={value}
             onChange={(e) => onChange(Number(e.target.value))}
-            className="w-full accent-accent h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer"
+            className="w-full accent-accent h-2 bg-gray-700 rounded-full appearance-none cursor-pointer"
         />
     </div>
 );
@@ -47,12 +47,12 @@ export const Controls: React.FC<ControlsProps> = ({ adjustments, onChange, onAiG
     return (
         <div className="h-full bg-gray-850 flex flex-col border-l border-gray-800">
             {/* Header */}
-            <div className="h-14 border-b border-gray-800 flex items-center justify-between px-4 shrink-0">
-                <span className="font-bold text-base text-gray-100 tracking-wide">控制台</span>
+            <div className="h-16 border-b border-gray-800 flex items-center justify-between px-5 shrink-0">
+                <span className="font-bold text-lg text-gray-100 tracking-wide">控制台</span>
                 <button 
                     onClick={onAiGenerate}
                     disabled={isAiLoading}
-                    className={`text-xs flex items-center gap-1 px-3 py-1.5 rounded-xl transition-colors shadow-lg ${isAiLoading ? 'bg-gray-700 text-gray-400' : 'bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white hover:brightness-110 hover:scale-105 active:scale-95 transition-transform'}`}
+                    className={`text-xs flex items-center gap-1 px-4 py-2 rounded-full transition-all shadow-lg ${isAiLoading ? 'bg-gray-700 text-gray-400' : 'bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white hover:brightness-110 hover:scale-105 active:scale-95'}`}
                 >
                     <SparklesIcon className={`w-4 h-4 ${isAiLoading ? 'animate-spin' : ''}`} />
                     {isAiLoading ? '思考中...' : 'AI 智能调色'}
@@ -60,17 +60,17 @@ export const Controls: React.FC<ControlsProps> = ({ adjustments, onChange, onAiG
             </div>
 
             {/* Tabs */}
-            <div className="flex border-b border-gray-800 p-3 gap-3 shrink-0">
+            <div className="flex border-b border-gray-800 p-4 gap-3 shrink-0">
                 <button 
                     onClick={() => setActiveTab('color')}
-                    className={`flex-1 py-2.5 text-sm font-bold flex items-center justify-center gap-2 rounded-xl transition-all ${activeTab === 'color' ? 'bg-gray-700 text-accent shadow-md' : 'text-gray-400 hover:text-gray-200 hover:bg-gray-800'}`}
+                    className={`flex-1 py-3 text-sm font-bold flex items-center justify-center gap-2 rounded-2xl transition-all ${activeTab === 'color' ? 'bg-gray-700 text-accent shadow-md' : 'text-gray-400 hover:text-gray-200 hover:bg-gray-800'}`}
                 >
                     <AdjustmentsHorizontalIcon className="w-5 h-5" />
                     专业调色
                 </button>
                 <button 
                     onClick={() => setActiveTab('retouch')}
-                    className={`flex-1 py-2.5 text-sm font-bold flex items-center justify-center gap-2 rounded-xl transition-all ${activeTab === 'retouch' ? 'bg-gray-700 text-accent shadow-md' : 'text-gray-400 hover:text-gray-200 hover:bg-gray-800'}`}
+                    className={`flex-1 py-3 text-sm font-bold flex items-center justify-center gap-2 rounded-2xl transition-all ${activeTab === 'retouch' ? 'bg-gray-700 text-accent shadow-md' : 'text-gray-400 hover:text-gray-200 hover:bg-gray-800'}`}
                 >
                     <FaceSmileIcon className="w-5 h-5" />
                     美颜/特效
@@ -78,7 +78,7 @@ export const Controls: React.FC<ControlsProps> = ({ adjustments, onChange, onAiG
             </div>
 
             {/* Scrollable Content */}
-            <div className="flex-1 overflow-y-auto p-5 custom-scrollbar">
+            <div className="flex-1 overflow-y-auto p-6 custom-scrollbar">
                 {activeTab === 'color' && (
                     <>
                         <SliderGroup title="基础校正">

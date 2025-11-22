@@ -1,13 +1,67 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { Adjustments } from "../types";
 
-// Initialize Gemini Client
-// Note: In a real production app, you might proxy this through a backend to protect the key,
-// but for this frontend-only demo, we access process.env directly as per instructions.
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+// Helper to safely access process.env without crashing in browser environments
+const getApiKey = () => {
+  try {
+    return process.env.API_KEY;
+  } catch (e) {
+    return undefined;
+  }
+};
+
+// Local simulation for GitHub Preview (Demo Mode)
+// This allows the app to work visually on GitHub Pages without a real API Key
+const simulateLocalGrade = async (prompt: string): Promise<Partial<Adjustments>> => {
+  console.warn("Running in Demo Mode (No API Key found). Simulating AI response.");
+  
+  // Wait a bit to simulate network request
+  await new Promise(resolve => setTimeout(resolve, 1000));
+
+  const p = prompt.toLowerCase();
+  let demoResult: Partial<Adjustments> = { brightness: 100, contrast: 100 };
+
+  if (p.includes("赛博") || p.includes("cyber") || p.includes("霓虹")) {
+    demoResult = {
+      hue: 280, saturation: 150, contrast: 130, tint: 20, brightness: 110, vignette: 40
+    };
+  } else if (p.includes("复古") || p.includes("vintage") || p.includes("film")) {
+    demoResult = {
+      contrast: 90, saturation: 80, temperature: 20, blur: 1, vignette: 30
+    };
+  } else if (p.includes("暖") || p.includes("warm") || p.includes("夏日")) {
+    demoResult = {
+      temperature: 30, saturation: 120, brightness: 105, tint: 10
+    };
+  } else if (p.includes("冷") || p.includes("cold") || p.includes("blue")) {
+    demoResult = {
+      temperature: -30, saturation: 90, contrast: 110
+    };
+  } else if (p.includes("黑白") || p.includes("bw") || p.includes("noir")) {
+    demoResult = {
+      saturation: 0, contrast: 140, brightness: 90, vignette: 50
+    };
+  } else {
+    // Default "Enhanced" look
+    demoResult = {
+      contrast: 115, saturation: 115, brightness: 105
+    };
+  }
+
+  return demoResult;
+};
 
 export const generateGradeFromPrompt = async (prompt: string): Promise<Partial<Adjustments>> => {
+  const apiKey = getApiKey();
+
+  // 1. DEMO MODE: If no API key is present (e.g. GitHub Pages preview), use simulation
+  if (!apiKey) {
+    return simulateLocalGrade(prompt);
+  }
+
+  // 2. REAL MODE: Use Gemini API
   try {
+    const ai = new GoogleGenAI({ apiKey });
     const model = "gemini-2.5-flash";
     
     const systemInstruction = `
@@ -60,7 +114,7 @@ export const generateGradeFromPrompt = async (prompt: string): Promise<Partial<A
 
   } catch (error) {
     console.error("Error generating grade:", error);
-    // Return a subtle change as fallback
-    return { contrast: 110, saturation: 110 }; 
+    // Fallback to simulation if API fails
+    return simulateLocalGrade(prompt);
   }
 };

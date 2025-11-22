@@ -128,8 +128,12 @@ const App: React.FC = () => {
                 link.href = dataUrl;
                 link.click();
             } catch (e) {
-                alert("导出失败：可能是由于示例图片存在跨域限制。请尝试导入本地图片后再次导出。");
+                alert("导出失败：由于浏览器安全限制（CORS），无法导出该示例图片。请尝试使用“导入素材”上传本地图片后再试。");
             }
+        };
+
+        img.onerror = () => {
+            alert("无法加载图片进行导出。");
         };
     };
 
@@ -179,20 +183,20 @@ const App: React.FC = () => {
                 
                 {/* LEFT: Media Pool / Library */}
                 <div className="w-80 bg-gray-850 flex flex-col border-r border-gray-800 z-10">
-                    <div className="h-14 flex items-center px-4 border-b border-gray-800 font-bold text-sm text-gray-100 tracking-wide">
+                    <div className="h-16 flex items-center px-5 border-b border-gray-800 font-bold text-sm text-gray-100 tracking-wide">
                         <FilmIcon className="w-5 h-5 mr-2 text-accent" />
                         媒体库
                     </div>
                     
-                    <div className="p-4 border-b border-gray-800">
-                        <label className="flex items-center justify-center w-full px-4 py-3 bg-gray-700 hover:bg-gray-600 rounded-xl text-xs font-bold text-gray-100 cursor-pointer transition-all hover:scale-[1.02] active:scale-95 shadow-md">
-                           <ArrowUpTrayIcon className="w-4 h-4 mr-2" />
+                    <div className="p-5 border-b border-gray-800">
+                        <label className="flex items-center justify-center w-full px-4 py-4 bg-gray-700 hover:bg-gray-600 rounded-2xl text-sm font-bold text-gray-100 cursor-pointer transition-all hover:scale-[1.02] active:scale-95 shadow-md">
+                           <ArrowUpTrayIcon className="w-5 h-5 mr-2" />
                            导入素材
                            <input type="file" className="hidden" accept="image/*" onChange={handleFileUpload} />
                         </label>
                     </div>
 
-                    <div className="flex-1 overflow-y-auto p-3 custom-scrollbar">
+                    <div className="flex-1 overflow-y-auto p-4 custom-scrollbar">
                         <div className="grid grid-cols-2 gap-3">
                             {SAMPLE_IMAGES.map((img, idx) => (
                                 <div 
@@ -207,10 +211,10 @@ const App: React.FC = () => {
                     </div>
 
                     <div className="h-[45%] border-t border-gray-800 flex flex-col bg-gray-900/50">
-                         <div className="h-12 flex items-center px-4 font-bold text-xs text-gray-400 uppercase tracking-wider">
+                         <div className="h-12 flex items-center px-5 font-bold text-xs text-gray-400 uppercase tracking-wider">
                             预设 & LUTs
                         </div>
-                        <div className="flex gap-2 px-3 mb-3 overflow-x-auto no-scrollbar pb-1">
+                        <div className="flex gap-2 px-4 mb-3 overflow-x-auto no-scrollbar pb-1">
                             {['全部', '电影', '人像', '美食', '赛博朋克', '复古'].map(cat => (
                                 <button 
                                     key={cat}
@@ -221,15 +225,15 @@ const App: React.FC = () => {
                                 </button>
                             ))}
                         </div>
-                        <div className="flex-1 overflow-y-auto p-3">
+                        <div className="flex-1 overflow-y-auto p-4 pt-2">
                              <div className="grid grid-cols-1 gap-2">
                                 {PRESETS.filter(p => activeCategory === '全部' || p.category === activeCategory).map(preset => (
                                     <div 
                                         key={preset.id} 
                                         onClick={() => handlePresetClick(preset)}
-                                        className="flex items-center gap-3 p-2 rounded-xl bg-gray-800 hover:bg-gray-750 cursor-pointer group transition-all hover:translate-x-1"
+                                        className="flex items-center gap-3 p-2.5 rounded-2xl bg-gray-800 hover:bg-gray-750 cursor-pointer group transition-all hover:translate-x-1"
                                     >
-                                        <img src={preset.thumbnail} className="w-12 h-12 rounded-lg object-cover shadow-sm group-hover:shadow-md transition-all" alt={preset.name} />
+                                        <img src={preset.thumbnail} className="w-12 h-12 rounded-xl object-cover shadow-sm group-hover:shadow-md transition-all" alt={preset.name} />
                                         <div className="flex flex-col">
                                             <span className="text-sm font-medium text-gray-200 group-hover:text-accent transition-colors">{preset.name}</span>
                                             <span className="text-[10px] text-gray-500">{preset.category}</span>
@@ -245,7 +249,7 @@ const App: React.FC = () => {
                 <div className="flex-1 flex flex-col bg-black relative min-w-0">
                     
                     {/* Top Toolbar */}
-                    <div className="h-14 bg-gray-900 border-b border-gray-800 flex items-center justify-between px-6">
+                    <div className="h-16 bg-gray-900 border-b border-gray-800 flex items-center justify-between px-6">
                          <div className="flex gap-6">
                              <span className="text-xs text-gray-500 font-mono">源: 1920x1080</span>
                              <span className="text-xs text-gray-500 font-mono">缩放: 100%</span>
@@ -254,7 +258,7 @@ const App: React.FC = () => {
                             <div className="text-xs font-mono text-accent/80 bg-accent/10 px-2 py-1 rounded">色彩空间: REC.709</div>
                             <button 
                                 onClick={handleExport}
-                                className="flex items-center gap-2 px-3 py-1.5 bg-gray-700 hover:bg-gray-600 text-white text-xs rounded-lg transition-colors font-bold"
+                                className="flex items-center gap-2 px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white text-xs rounded-xl transition-colors font-bold shadow-md"
                             >
                                 <ArrowDownTrayIcon className="w-4 h-4" />
                                 导出图片
@@ -298,7 +302,7 @@ const App: React.FC = () => {
                 </div>
 
                 {/* RIGHT: Inspector */}
-                <div className="w-[340px] z-10 shadow-xl">
+                <div className="w-[360px] z-10 shadow-xl relative">
                     <Controls 
                         adjustments={adjustments} 
                         onChange={handleAdjustmentChange} 
