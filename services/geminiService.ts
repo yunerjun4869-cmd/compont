@@ -1,9 +1,14 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { Adjustments } from "../types";
 
-// Helper to safely access process.env without crashing in browser environments
+// Helper to safely access environment variables in both Vite and standard environments
 const getApiKey = () => {
   try {
+    // @ts-ignore - Vite uses import.meta.env, but we use safe check
+    if (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_API_KEY) {
+      // @ts-ignore
+      return import.meta.env.VITE_API_KEY;
+    }
     return process.env.API_KEY;
   } catch (e) {
     return undefined;
